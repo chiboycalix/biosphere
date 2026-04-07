@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BioSphere — Interactive Biology Learning Platform</title>
+  <meta name="description" content="BioSphere is a free, interactive biology learning platform. Explore cell organelles, DNA sequencing, body systems, genetics, and taxonomy with beautiful visualizations.">
+  <meta name="keywords" content="biology, cell organelles, DNA, genetics, body systems, taxonomy, interactive biology, biology learning, education">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <script type="module" crossorigin src="/assets/index-DKgrOSli.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-jhZhWGPt.css">
+</head>
+<body>
+
+<!-- Animated background canvas -->
+<canvas id="bio-bg-canvas" aria-hidden="true"></canvas>
+
+<!-- ═══════════════════════════════════════
+     Navigation
+     ═══════════════════════════════════════ -->
+<nav id="bio-nav" role="navigation" aria-label="Main navigation">
+  <a class="nav-logo" href="#" aria-label="BioSphere Home">
+    <svg class="nav-logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="16" r="14" stroke="url(#lg1)" stroke-width="2"/>
+      <circle cx="16" cy="16" r="6" fill="url(#lg1)" opacity="0.4"/>
+      <circle cx="16" cy="16" r="2.5" fill="#4ade80"/>
+      <ellipse cx="16" cy="16" rx="14" ry="6" stroke="url(#lg2)" stroke-width="1.2" transform="rotate(45 16 16)"/>
+      <ellipse cx="16" cy="16" rx="14" ry="6" stroke="url(#lg2)" stroke-width="1.2" transform="rotate(-45 16 16)"/>
+      <defs>
+        <linearGradient id="lg1" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#4ade80"/>
+          <stop offset="100%" stop-color="#22d3ee"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="2" y1="16" x2="30" y2="16" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.4"/>
+          <stop offset="100%" stop-color="#4ade80" stop-opacity="0.4"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <span class="nav-logo-text">BioSphere</span>
+  </a>
+
+  <div class="nav-tabs" role="tablist">
+    <button class="nav-tab active" data-view="home" role="tab" aria-selected="true" aria-controls="view-home">
+      <span class="nav-tab-icon">🏠</span> Home
+    </button>
+    <button class="nav-tab" data-view="cell" role="tab" aria-selected="false" aria-controls="view-cell">
+      <span class="nav-tab-icon">🔬</span> Cell Atlas
+    </button>
+    <button class="nav-tab" data-view="dna" role="tab" aria-selected="false" aria-controls="view-dna">
+      <span class="nav-tab-icon">🧬</span> DNA Lab
+    </button>
+    <button class="nav-tab" data-view="body" role="tab" aria-selected="false" aria-controls="view-body">
+      <span class="nav-tab-icon">🫀</span> Body Systems
+    </button>
+    <button class="nav-tab" data-view="genetics" role="tab" aria-selected="false" aria-controls="view-genetics">
+      <span class="nav-tab-icon">🧫</span> Genetics Lab
+    </button>
+    <button class="nav-tab" data-view="taxonomy" role="tab" aria-selected="false" aria-controls="view-taxonomy">
+      <span class="nav-tab-icon">🌳</span> Taxonomy
+    </button>
+    <button class="nav-tab" data-view="3d" role="tab" aria-selected="false" aria-controls="view-3d">
+      <span class="nav-tab-icon">🧫</span> 3D Cell
+    </button>
+    <button class="nav-tab" data-view="quiz" role="tab" aria-selected="false" aria-controls="view-quiz">
+      <span class="nav-tab-icon">🏆</span> Quiz
+    </button>
+    <button class="nav-tab" data-view="study" role="tab" aria-selected="false" aria-controls="view-study">
+      <span class="nav-tab-icon">📚</span> Study
+    </button>
+  </div>
+
+  <div class="nav-right">
+    <span class="nav-badge">22 Organelles · 100k+ Questions</span>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     Main App Container
+     ═══════════════════════════════════════ -->
+<main id="bio-app" role="main">
+
+  <!-- ───────── HOME / DASHBOARD VIEW ───────── -->
+  <section class="bio-view active" id="view-home" role="tabpanel">
+    <div class="hero-sec">
+      <h1 class="hero-title">Biology, Reimagined.</h1>
+      <p class="hero-sub">Explore the living world through interactive 3D models, AI-powered genetics labs, and a curriculum-driven question bank with 250,000+ variants.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" data-nav="study">Start Learning</button>
+        <button class="btn-secondary" data-nav="quiz">Take a Quiz</button>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <div class="home-card" data-nav="cell">
+        <span class="card-icon">🔬</span>
+        <h3 class="card-title">Cell Atlas</h3>
+        <p class="card-desc">Navigate through animal and plant cells. Explore organelles like the mitochondria, nucleus, and ribosomes in detail.</p>
+      </div>
+      <div class="home-card" data-nav="dna">
+        <span class="card-icon">🧬</span>
+        <h3 class="card-title">DNA Lab</h3>
+        <p class="card-desc">Transcribe and translate DNA sequences. Experiment with base pairs and see the central dogma in action.</p>
+      </div>
+      <div class="home-card" data-nav="body">
+        <span class="card-icon">🫀</span>
+        <h3 class="card-title">Body Systems</h3>
+        <p class="card-desc">From circulatory to nervous systems, understand the complex internal wiring that keeps humans alive.</p>
+      </div>
+      <div class="home-card" data-nav="genetics">
+        <span class="card-icon">📊</span>
+        <h3 class="card-title">Genetics Lab</h3>
+        <p class="card-desc">Mendelian inheritance simplified. Cross traits using Punnett squares and predict phenotypic outcomes.</p>
+      </div>
+      <div class="home-card" data-nav="taxonomy">
+        <span class="card-icon">🌳</span>
+        <h3 class="card-title">Taxonomy</h3>
+        <p class="card-desc">The Tree of Life. Classify organisms from Kingdom down to Species using modern cladistic methods.</p>
+      </div>
+      <div class="home-card" data-nav="3d">
+        <span class="card-icon">🧫</span>
+        <h3 class="card-title">3D Explorer</h3>
+        <p class="card-desc">Immersive spatial biology. Interact with high-fidelity 3D models of cellular structures.</p>
+      </div>
+    </div>
+
+    <div class="home-stats">
+      <div class="stat-item">
+        <span class="stat-val" id="stat-questions">250K+</span>
+        <span class="stat-label">Unique Questions</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="stat-units">10</span>
+        <span class="stat-label">Subject Units</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="stat-chapters">47</span>
+        <span class="stat-label">Full Chapters</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-val" id="stat-progress">0%</span>
+        <span class="stat-label">Syllabus Mastered</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── CELL ATLAS VIEW ───────── -->
+  <section class="bio-view" id="view-cell" role="tabpanel" aria-labelledby="cell-tab" hidden>
+    <div class="view-header">
+      <div>
+        <h1 class="view-title">Cell Atlas</h1>
+        <p class="view-subtitle">Click any organelle to explore its structure, function, and biology</p>
+      </div>
+      <div class="view-controls">
+        <!-- Cell type filter -->
+        <div id="cell-type-toggle" aria-label="Filter by cell type">
+          <button class="active" data-filter="all">All</button>
+          <button data-filter="animal">Animal</button>
+          <button data-filter="plant">Plant</button>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Category legend -->
+    <div class="cat-legend" id="cat-legend" role="list" aria-label="Organelle categories">
+      <span class="cat-legend-item" data-cat="control" role="listitem">
+        <span class="cat-dot" style="background:var(--cat-control)"></span> Genetic Control
+      </span>
+      <span class="cat-legend-item" data-cat="processing" role="listitem">
+        <span class="cat-dot" style="background:var(--cat-processing)"></span> Protein Processing
+      </span>
+      <span class="cat-legend-item" data-cat="energy" role="listitem">
+        <span class="cat-dot" style="background:var(--cat-energy)"></span> Energy & Metabolism
+      </span>
+      <span class="cat-legend-item" data-cat="transport" role="listitem">
+        <span class="cat-dot" style="background:var(--cat-transport)"></span> Transport & Storage
+      </span>
+      <span class="cat-legend-item" data-cat="structural" role="listitem">
+        <span class="cat-dot" style="background:var(--cat-structural)"></span> Structural
+      </span>
+      <span class="cat-legend-item" data-cat="fluid" role="listitem">
+        <span class="cat-dot" style="background:var(--cat-fluid)"></span> Fluid Environments
+      </span>
+    </div>
+
+    <!-- Grid View -->
+    <div id="cell-grid-container" class="scroll-area">
+      <!-- Populated by cellController.js -->
+    </div>
+  </section>
+
+  <!-- ───────── DNA LAB VIEW ───────── -->
+  <section class="bio-view" id="view-dna" role="tabpanel" aria-labelledby="dna-tab" hidden>
+    <div class="view-header">
+      <div>
+        <h1 class="view-title">DNA Lab</h1>
+        <p class="view-subtitle">Enter a DNA sequence to visualize base pairing, transcription, and translation</p>
+      </div>
+    </div>
+
+    <div class="tool-layout">
+      <!-- Sidebar: Controls -->
+      <aside class="tool-sidebar" aria-label="DNA input controls">
+        <div>
+          <p class="tool-label">DNA Template Strand (5'→3')</p>
+          <input
+            type="text"
+            id="dna-input"
+            class="tool-input"
+            placeholder="e.g. ATGGCTAGC"
+            maxlength="30"
+            autocomplete="off"
+            spellcheck="false"
+            aria-label="DNA sequence input"
+          >
+          <p style="font-size:11px;color:var(--text-muted);margin-top:4px;">
+            Valid bases: A, T, G, C (max 30)
+          </p>
+        </div>
+
+        <button class="tool-btn" id="dna-analyze-btn">Analyze Sequence →</button>
+
+        <div>
+          <p class="tool-label">Quick Examples</p>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <button class="tool-btn" style="font-size:11px;padding:7px 10px;font-family:var(--font-mono)" data-dna-preset="ATGGCTAGCTTACCA">ATGGCTAGCTTACCA</button>
+            <button class="tool-btn" style="font-size:11px;padding:7px 10px;font-family:var(--font-mono)" data-dna-preset="TTTAAAGGGCCCAAA">TTTAAAGGGCCCAAA</button>
+            <button class="tool-btn" style="font-size:11px;padding:7px 10px;font-family:var(--font-mono)" data-dna-preset="ATGCATGCATGCATG">ATGCATGCATGCATG</button>
+          </div>
+        </div>
+
+        <div id="dna-error" role="alert" style="display:none;font-size:12px;color:var(--accent-rose);background:rgba(251,113,133,0.1);padding:8px 10px;border-radius:8px;border:1px solid rgba(251,113,133,0.2)"></div>
+
+        <!-- Legend -->
+        <div>
+          <p class="tool-label">Base Color Key</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+            <span class="base-pill base-A" style="width:auto;padding:4px 8px;border-radius:6px;font-size:12px;">A — Adenine</span>
+            <span class="base-pill base-T" style="width:auto;padding:4px 8px;border-radius:6px;font-size:12px;">T — Thymine</span>
+            <span class="base-pill base-G" style="width:auto;padding:4px 8px;border-radius:6px;font-size:12px;">G — Guanine</span>
+            <span class="base-pill base-C" style="width:auto;padding:4px 8px;border-radius:6px;font-size:12px;">C — Cytosine</span>
+            <span class="base-pill base-U" style="width:auto;padding:4px 8px;border-radius:6px;font-size:12px;">U — Uracil (RNA)</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main: Visualization -->
+      <div class="tool-main">
+        <div class="tool-main-scroll" id="dna-results">
+          <!-- Default state -->
+          <div id="dna-empty-state" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:300px;gap:16px;color:var(--text-muted)">
+            <div id="dna-canvas-wrapper">
+              <canvas id="dna-canvas" width="400" height="200" aria-label="DNA helix animation"></canvas>
+            </div>
+            <p style="font-size:14px;text-align:center;max-width:320px;line-height:1.6">Enter a DNA template sequence in the sidebar and click <strong style="color:var(--text-secondary)">Analyze</strong> to see base pairing, transcription, and translation.</p>
+          </div>
+
+          <!-- Results (hidden until analyzed) -->
+          <div id="dna-output" style="display:none">
+            <div style="margin-bottom:20px">
+              <p class="info-section-title">Base Pairing — Double Helix</p>
+              <div class="strand-display" id="dna-strand-display">
+                <!-- Populated by dnaController.js -->
+              </div>
+            </div>
+
+            <div style="margin-bottom:20px">
+              <p class="info-section-title">Transcription (DNA → mRNA)</p>
+              <div class="strand-display" id="mrna-strand-display">
+                <!-- Populated by dnaController.js -->
+              </div>
+            </div>
+
+            <div>
+              <p class="info-section-title">Translation — Codon → Amino Acid</p>
+              <div class="codon-result" id="codon-result">
+                <!-- Populated by dnaController.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── BODY SYSTEMS VIEW ───────── -->
+  <section class="bio-view" id="view-body" role="tabpanel" aria-labelledby="body-tab" hidden>
+    <div class="view-header">
+      <div>
+        <h1 class="view-title">Body Systems</h1>
+        <p class="view-subtitle">Explore the 8 major organ systems of the human body</p>
+      </div>
+    </div>
+
+    <div class="tool-layout">
+      <!-- Sidebar: System selector -->
+      <aside class="tool-sidebar" aria-label="Body system selection">
+        <p class="tool-label">Select a System</p>
+        <div class="system-btn-list" id="system-btn-list" role="list">
+          <!-- Populated by bodyController.js -->
+        </div>
+      </aside>
+
+      <!-- Main: System detail -->
+      <div class="tool-main">
+        <div class="tool-main-scroll">
+          <div id="body-system-detail">
+            <!-- Populated by bodyController.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── GENETICS LAB VIEW ───────── -->
+  <section class="bio-view" id="view-genetics" role="tabpanel" aria-labelledby="genetics-tab" hidden>
+    <div class="view-header">
+      <div>
+        <h1 class="view-title">Genetics Lab</h1>
+        <p class="view-subtitle">Build Punnett squares and predict offspring phenotypes for real human traits</p>
+      </div>
+    </div>
+
+    <div class="tool-layout">
+      <!-- Sidebar: Trait selection & parent input -->
+      <aside class="tool-sidebar" aria-label="Genetics input controls">
+        <div>
+          <p class="tool-label">Choose a Trait</p>
+          <select id="trait-select" class="tool-select" aria-label="Select genetic trait">
+            <!-- Populated by geneticsController.js -->
+          </select>
+        </div>
+
+        <div id="trait-info-sidebar">
+          <!-- Summary card populated dynamically -->
+        </div>
+
+        <div id="parent-inputs">
+          <p class="tool-label">Parent 1 Genotype</p>
+          <select id="parent1-select" class="tool-select" aria-label="Parent 1 genotype"></select>
+
+          <p class="tool-label" style="margin-top:12px">Parent 2 Genotype</p>
+          <select id="parent2-select" class="tool-select" aria-label="Parent 2 genotype"></select>
+        </div>
+
+        <button class="tool-btn" id="cross-btn">Run Cross →</button>
+      </aside>
+
+      <!-- Main: Punnett square results -->
+      <div class="tool-main">
+        <div class="tool-main-scroll" id="genetics-results">
+          <div id="genetics-empty-state" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:300px;gap:16px;color:var(--text-muted)">
+            <div style="font-size:64px;line-height:1">🧬</div>
+            <p style="font-size:14px;text-align:center;max-width:300px;line-height:1.6">Select a trait, choose parent genotypes, and run the cross to see the Punnett square and probability breakdown.</p>
+          </div>
+          <div id="genetics-output" style="display:none">
+            <!-- Populated by geneticsController.js -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── TAXONOMY VIEW ───────── -->
+  <section class="bio-view" id="view-taxonomy" role="tabpanel" aria-labelledby="taxonomy-tab" hidden>
+    <div class="view-header">
+      <div>
+        <h1 class="view-title">Taxonomy Browser</h1>
+        <p class="view-subtitle">Trace the full classification of life — from Domain to Species</p>
+      </div>
+    </div>
+
+    <div class="tool-layout">
+      <!-- Sidebar: Kingdom & organism selector -->
+      <aside class="tool-sidebar" aria-label="Organism selection">
+        <div>
+          <p class="tool-label">Select Kingdom</p>
+          <div class="kingdom-cards" id="kingdom-cards">
+            <!-- Populated by taxonomyController.js -->
+          </div>
+        </div>
+
+        <div>
+          <p class="tool-label">Choose Organism</p>
+          <div class="organism-grid" id="organism-grid">
+            <!-- Populated by taxonomyController.js -->
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main: Taxonomy tree -->
+      <div class="tool-main">
+        <div class="tool-main-scroll">
+          <div id="taxonomy-tree-container">
+            <div id="taxonomy-empty-state" style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;min-height:300px;gap:16px;color:var(--text-muted)">
+              <div style="font-size:64px;line-height:1">🌳</div>
+              <p style="font-size:14px;text-align:center;max-width:300px;line-height:1.6">Select a kingdom and organism to explore the full taxonomic classification from Domain to Species.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────── 3D CELL VIEW ───────── -->
+  <section class="bio-view" id="view-3d" role="tabpanel" aria-labelledby="3d-tab" hidden>
+
+    <!-- Left: Three.js canvas -->
+    <div id="three-scene-wrapper">
+      <div id="three-canvas-container"></div>
+
+      <!-- Floating hover label -->
+      <div id="three-label" style="display:none" aria-hidden="true"></div>
+
+      <!-- Controls hint at bottom of canvas -->
+      <div id="three-controls-hint" aria-hidden="true">
+        <span>🖱 Drag to rotate</span>
+        <span>⚲ Scroll to zoom</span>
+        <span>Click organelle to inspect</span>
+      </div>
+
+      <!-- Toolbar overlay -->
+      <div id="three-toolbar">
+        <button id="three-autorotate-btn" class="three-tool-btn on" title="Toggle auto-rotation">
+          ⟳ Auto-Rotate ON
+        </button>
+        <button id="three-reset-btn" class="three-tool-btn" title="Reset camera">
+          ⌂ Reset View
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: Organelle panel -->
+    <aside id="three-side-panel" aria-label="Organelle list">
+      <div class="three-panel-header">
+        <span class="three-panel-title">🧫 Organelles</span>
+        <span class="three-panel-sub">Click to focus</span>
+      </div>
+      <div id="three-organelle-list" class="three-organelle-list" role="list"></div>
+      <div id="three-info-bar" class="three-info-bar">
+        <p style="font-size:12px;color:var(--text-muted);text-align:center;padding-top:6px">Click an organelle to inspect it</p>
+      </div>
+    </aside>
+
+  </section>
+
+  <!-- ───────── QUIZ VIEW ───────── -->
+  <section class="bio-view" id="view-quiz" role="tabpanel" aria-labelledby="quiz-tab" hidden>
+    <!-- Populated entirely by quizController.js -->
+  </section>
+
+  <!-- ───────── STUDY / CURRICULUM VIEW ───────── -->
+  <section class="bio-view" id="view-study" role="tabpanel" aria-labelledby="study-tab" hidden>
+    <!-- Populated entirely by curriculumController.js -->
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════════════
+     Organelle Detail Modal
+     ═══════════════════════════════════════ -->
+<div id="bio-modal-overlay" role="dialog" aria-modal="true" aria-label="Organelle details" aria-hidden="true">
+  <div id="bio-modal">
+    <!-- Header -->
+    <div class="modal-header">
+      <div class="modal-symbol-badge" id="modal-symbol-badge">
+        <span id="modal-symbol">Nu</span>
+      </div>
+      <div class="modal-title-block">
+        <h2 class="modal-name" id="modal-name">Nucleus</h2>
+        <div class="modal-tags">
+          <span class="modal-tag modal-tag--cat" id="modal-cat-tag">Genetic Control</span>
+          <span class="modal-tag modal-tag--found" id="modal-found-tag">Both Cells</span>
+          <span class="modal-tag modal-tag--found" id="modal-size-tag">5–10 µm</span>
+        </div>
+      </div>
+      <button class="modal-close" id="modal-close-btn" aria-label="Close modal">✕</button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="modal-tabs" role="tablist">
+      <button class="modal-tab active" data-modal-tab="overview" role="tab">Overview</button>
+      <button class="modal-tab" data-modal-tab="functions" role="tab">Functions</button>
+      <button class="modal-tab" data-modal-tab="facts" role="tab">Fun Facts</button>
+      <button class="modal-tab" data-modal-tab="discovery" role="tab">Discovery</button>
+    </div>
+
+    <!-- Body -->
+    <div class="modal-body" id="modal-body">
+      <!-- Overview Tab -->
+      <div class="modal-tab-content active" data-modal-content="overview">
+        <div class="analogy-card" id="modal-analogy">
+          <div class="analogy-emoji" id="modal-analogy-emoji">🏛️</div>
+          <div>
+            <div class="analogy-label" id="modal-analogy-label">City Hall</div>
+            <div class="analogy-text" id="modal-analogy-text"></div>
+          </div>
+        </div>
+        <p class="info-description" id="modal-description"></p>
+        <div class="info-grid" id="modal-info-grid">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+
+      <!-- Functions Tab -->
+      <div class="modal-tab-content" data-modal-content="functions">
+        <p class="info-section-title">Key Functions</p>
+        <ul class="function-list" id="modal-functions-list"></ul>
+      </div>
+
+      <!-- Facts Tab -->
+      <div class="modal-tab-content" data-modal-content="facts">
+        <p class="info-section-title">Did You Know?</p>
+        <div class="fact-cards" id="modal-facts"></div>
+      </div>
+
+      <!-- Discovery Tab -->
+      <div class="modal-tab-content" data-modal-content="discovery">
+        <div class="discovery-block" id="modal-discovery">
+          <div class="discovery-year" id="modal-disc-year">1831</div>
+          <div class="discovery-info">
+            <strong id="modal-disc-who">Robert Brown</strong>
+            <div id="modal-disc-context"></div>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;flex-wrap:wrap;gap:6px" id="modal-keywords">
+          <!-- keyword chips -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

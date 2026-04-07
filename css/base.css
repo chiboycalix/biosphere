@@ -1,0 +1,376 @@
+/* =========================================
+   base.css — BioSphere Design Tokens & Layout
+   Dark bioluminescence theme
+   ========================================= */
+
+:root {
+  /* Background Layers */
+  --bg-primary: #060d17;
+  --bg-surface: #0d1825;
+  --bg-card: #111f30;
+  --bg-card-hover: #162840;
+  --bg-overlay: rgba(6, 13, 23, 0.92);
+
+  /* Text */
+  --text-primary: #e2f0eb;
+  --text-secondary: #7aada0;
+  --text-muted: #3d6b5e;
+  --text-highlight: #4ade80;
+
+  /* Accent Colors */
+  --accent-green: #4ade80;
+  --accent-cyan: #22d3ee;
+  --accent-purple: #a78bfa;
+  --accent-amber: #fbbf24;
+  --accent-rose: #fb7185;
+  --accent-blue: #60a5fa;
+
+  /* Category Colors (organelle categories) */
+  --cat-control: #ef4444;          /* Genetic Control */
+  --cat-control-dim: rgba(239, 68, 68, 0.18);
+  --cat-processing: #3b82f6;       /* Protein Processing */
+  --cat-processing-dim: rgba(59, 130, 246, 0.18);
+  --cat-energy: #f59e0b;           /* Energy & Metabolism */
+  --cat-energy-dim: rgba(245, 158, 11, 0.18);
+  --cat-transport: #8b5cf6;        /* Transport & Storage */
+  --cat-transport-dim: rgba(139, 92, 246, 0.18);
+  --cat-structural: #10b981;       /* Structural */
+  --cat-structural-dim: rgba(16, 185, 129, 0.18);
+  --cat-fluid: #06b6d4;            /* Fluid Environments */
+  --cat-fluid-dim: rgba(6, 182, 212, 0.18);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-active: rgba(74, 222, 128, 0.3);
+
+  /* Shadows */
+  --shadow-card: 0 4px 20px rgba(0,0,0,0.5);
+  --shadow-glow-green: 0 0 20px rgba(74, 222, 128, 0.25);
+  --shadow-glow-cyan: 0 0 20px rgba(34, 211, 238, 0.25);
+
+  /* Spacing */
+  --nav-height: 56px;
+  --sidebar-width: 260px;
+
+  /* Typography */
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+html {
+  overscroll-behavior: none;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  height: 100dvh;
+  width: 100vw;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+/* ──────── Scrollbar ──────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(74,222,128,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(74,222,128,0.4); }
+
+/* ──────── Animated background particles ──────── */
+#bio-bg-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ──────── Navigation ──────── */
+#bio-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 6px;
+  background: rgba(6, 13, 23, 0.85);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 24px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.nav-logo-icon {
+  width: 32px;
+  height: 32px;
+}
+
+.nav-logo-text {
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--accent-green), var(--accent-cyan));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.3px;
+}
+
+.nav-tabs {
+  display: flex;
+  gap: 2px;
+  flex: 1;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.nav-tab:hover {
+  background: rgba(74, 222, 128, 0.08);
+  color: var(--text-primary);
+}
+
+.nav-tab.active {
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--accent-green);
+  box-shadow: inset 0 0 0 1px rgba(74, 222, 128, 0.2);
+}
+
+.nav-tab-icon {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.nav-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-badge {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 20px;
+  background: rgba(74, 222, 128, 0.1);
+  color: var(--accent-green);
+  border: 1px solid rgba(74, 222, 128, 0.2);
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* ──────── Main Content ──────── */
+#bio-app {
+  position: fixed;
+  top: var(--nav-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ──────── Views ──────── */
+.bio-view {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.bio-view.active {
+  display: flex;
+  flex-direction: column;
+}
+
+.bio-view.visible {
+  opacity: 1;
+}
+
+/* ──────── View Header ──────── */
+.view-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 24px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  background: rgba(6, 13, 23, 0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.view-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-primary);
+  background: linear-gradient(135deg, #fff 0%, var(--accent-green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.view-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.view-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ──────── Toggle Chips ──────── */
+.chip-group {
+  display: flex;
+  gap: 4px;
+  background: rgba(0,0,0,0.3);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.chip {
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  font-family: inherit;
+}
+
+.chip.active {
+  background: var(--accent-green);
+  color: #060d17;
+}
+
+/* ──────── Category Legend ──────── */
+.cat-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  position: sticky;
+  top: 65px; /* header height */
+  z-index: 9;
+  background: rgba(6, 13, 23, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.cat-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 20px;
+  transition: all 0.15s;
+}
+
+.cat-legend-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--text-primary);
+}
+
+.cat-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ──────── Utility ──────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ──────── Scrollable content area ──────── */
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ──────── Glow Pulse Animation ──────── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(74,222,128,0.2); }
+  50% { box-shadow: 0 0 20px rgba(74,222,128,0.5), 0 0 40px rgba(74,222,128,0.1); }
+}
+
+@keyframes floatParticle {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(-100vh) translateX(30px); opacity: 0; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dnaFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.35s ease forwards;
+}

@@ -1,0 +1,265 @@
+/* ════════════════════════════════════════════
+   three-cell.css — 3D Cell Viewer styles
+   ════════════════════════════════════════════ */
+
+/* ──────── Layout ──────── */
+#view-3d {
+  flex-direction: row !important;
+}
+
+#three-scene-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: #060d17;
+}
+
+#three-canvas-container {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+#three-canvas-container:active {
+  cursor: grabbing;
+}
+
+#three-canvas-container canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ──────── Hover Label ──────── */
+#three-label {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(6, 13, 23, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(74, 222, 128, 0.3);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  display: none;
+  z-index: 10;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  transform: translate(-50%, -130%);
+}
+
+#three-label::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: rgba(74, 222, 128, 0.3);
+}
+
+/* ──────── Controls hint ──────── */
+#three-controls-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+  background: rgba(6,13,23,0.7);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 20px;
+  padding: 6px 16px;
+  pointer-events: none;
+}
+
+.hint-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.hint-key {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+/* ──────── Side Panel ──────── */
+#three-side-panel {
+  width: 240px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--border-subtle);
+  background: rgba(6,13,23,0.95);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.three-panel-header {
+  padding: 16px 16px 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.three-panel-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+#three-organelle-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.three-org-btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 8px 10px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.three-org-btn:hover {
+  background: rgba(255,255,255,0.04);
+  color: var(--text-primary);
+}
+
+.three-org-btn.active {
+  background: rgba(74,222,128,0.1);
+  color: var(--accent-green);
+  border-color: rgba(74,222,128,0.2);
+}
+
+.three-org-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.three-org-symbol {
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-muted);
+  width: 22px;
+  flex-shrink: 0;
+}
+
+/* ──────── Selected organelle info bar ──────── */
+#three-info-bar {
+  border-top: 1px solid var(--border-subtle);
+  padding: 14px 16px;
+  flex-shrink: 0;
+  min-height: 80px;
+  background: rgba(0,0,0,0.4);
+}
+
+.three-info-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.three-info-cat {
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.three-info-desc {
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.three-info-open-btn {
+  margin-top: 8px;
+  background: rgba(74,222,128,0.12);
+  border: 1px solid rgba(74,222,128,0.2);
+  border-radius: 6px;
+  color: var(--accent-green);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 5px 10px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  width: 100%;
+}
+
+.three-info-open-btn:hover {
+  background: rgba(74,222,128,0.22);
+}
+
+/* Auto-rotate toggle */
+#three-autorotate-btn {
+  /* handled by .three-tool-btn + #three-toolbar */
+}
+
+#three-autorotate-btn:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+}
+
+#three-autorotate-btn.on {
+  border-color: rgba(74,222,128,0.3);
+  color: var(--accent-green);
+}
+
+/* Reset camera button */
+#three-reset-btn {
+  /* handled by .three-tool-btn + #three-toolbar */
+}
+
+/* Toolbar wrapper */
+#three-toolbar {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  gap: 8px;
+  z-index: 12;
+}
+
+.three-tool-btn {
+  background: rgba(6,13,23,0.80);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.three-tool-btn:hover    { border-color: var(--accent-cyan);  color: var(--accent-cyan); }
+.three-tool-btn.on       { border-color: rgba(74,222,128,0.35); color: var(--accent-green); }
